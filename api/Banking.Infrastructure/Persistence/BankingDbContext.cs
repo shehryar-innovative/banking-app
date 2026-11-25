@@ -1,9 +1,10 @@
+using Banking.Application.Abstractions;
 using Banking.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Banking.Infrastructure.Persistence;
 
-public class BankingDbContext(DbContextOptions<BankingDbContext> options) : DbContext(options)
+public class BankingDbContext(DbContextOptions<BankingDbContext> options) : DbContext(options), IAppDbContext
 {
     public DbSet<Bank> Banks => Set<Bank>();
     public DbSet<AppUser> Users => Set<AppUser>();
