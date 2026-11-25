@@ -57,7 +57,7 @@ Each role must reach only its own features and data — enforce on the server, n
 5. Testing + deployment-ready handover — Nov 30
 
 ## Status
-Environment setup complete. Repo cloned and empty. `BankingDb` exists with no tables. **Next: scaffold.**
+Scaffold done (Nov 25): `api/` solution builds, `GET /api/health` works on http://localhost:5276; `web/` (Vite React, JS) builds; `mobile/` (Expo blank) installed. EF Core SqlServer + JwtBearer packages added, user-secrets initialized on Banking.Api. `BankingDb` still has no tables. **Next: step 2 — entities, migrations, JWT auth.**
 
 ## Working style
 - Keep answers concise; prefer compact solutions over verbose ones
