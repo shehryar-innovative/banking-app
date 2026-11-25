@@ -57,7 +57,7 @@ Each role must reach only its own features and data — enforce on the server, n
 5. Testing + deployment-ready handover — Nov 30
 
 ## Status
-Scaffold done (Nov 25): `api/` solution builds, `GET /api/health` works on http://localhost:5276; `web/` (Vite React, JS) builds; `mobile/` (Expo blank) installed. EF Core SqlServer + JwtBearer packages added, user-secrets initialized on Banking.Api. `BankingDb` still has no tables. **Next: step 2 — entities, migrations, JWT auth.**
+Scaffold done (Nov 25): `api/` solution builds, `GET /api/health` works on http://localhost:5276; `web/` (Vite React, JS) builds; `mobile/` (Expo blank) installed. EF Core SqlServer + JwtBearer packages added, user-secrets initialized on Banking.Api. Entities + `InitialCreate` migration applied: `BankingDb` has 7 tables (connects fine with `Server=localhost`). **Next: JWT auth with 3 roles + seed users.**
 
 ## Working style
 - Keep answers concise; prefer compact solutions over verbose ones
