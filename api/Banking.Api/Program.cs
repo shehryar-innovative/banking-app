@@ -1,6 +1,10 @@
+using Banking.Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+builder.Services.AddInfrastructure(
+    builder.Configuration.GetConnectionString("BankingDb")
+    ?? throw new InvalidOperationException("Connection string 'BankingDb' is missing (set it in user secrets)."));
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
