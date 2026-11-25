@@ -1,6 +1,7 @@
 using Banking.Application.Abstractions;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
 namespace Banking.Api.Auth;
@@ -37,7 +38,21 @@ public static class AuthSetup
                     RoleClaimType = "role",
                     NameClaimType = "name",
                 };
+                // A deactivated user (or staff of a deactivated bank) loses access at once, not when the token expires.
+                o.Events = new JwtBearerEvents
+                {
+                    OnTokenValidated = async ctx =>
+                    {
+                        var db = ctx.HttpContext.RequestServices.GetRequiredService<IAppDbContext>();
+                        var stillActive = int.TryParse(ctx.Principal?.FindFirst("sub")?.Value, out var id)
+                            && await db.Users.AnyAsync(u => u.Id == id && u.IsActive && (u.Bank == null || u.Bank.IsActive));
+                        if (!stillActive) ctx.Fail("User is inactive.");
+                    },
+                };
             });
+
+        services.AddHttpContextAccessor();
+        services.AddScoped<ICurrentUser, CurrentUser>();
 
         // Secure by default: every endpoint needs a valid token unless marked [AllowAnonymous].
         services.AddAuthorizationBuilder()

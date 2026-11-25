@@ -1,3 +1,4 @@
+using Banking.Application.Admin;
 using Banking.Application.Auth;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -8,6 +9,9 @@ public static class DependencyInjection
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
         services.AddScoped<AuthService>();
+        services.AddScoped<BankAdminService>();
+        services.AddScoped<UserAdminService>();
+        services.AddScoped<ActivityService>();
         return services;
     }
 }
