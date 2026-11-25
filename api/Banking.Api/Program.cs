@@ -18,9 +18,18 @@ builder.Services.AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter()));
 builder.Services.AddOpenApi();
 
+// Browser clients (web portal). Origins come from config (Cors:AllowedOrigins); mobile apps don't need CORS.
+var corsOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
+    .WithOrigins(corsOrigins)
+    .AllowAnyHeader()
+    .AllowAnyMethod()
+    .WithExposedHeaders(CorrelationIdMiddleware.Header)));
+
 var app = builder.Build();
 
 app.UseMiddleware<CorrelationIdMiddleware>();
+app.UseCors();
 app.UseExceptionHandler();
 app.UseStatusCodePages(); // empty 401/403/404 bodies become problem JSON with correlationId
 
