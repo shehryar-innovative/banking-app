@@ -12,6 +12,8 @@ public static class DependencyInjection
         services.AddScoped<BankAdminService>();
         services.AddScoped<UserAdminService>();
         services.AddScoped<ActivityService>();
+        services.AddScoped<Customer.CustomerService>();
+        services.AddScoped<Customer.TransferService>();
         return services;
     }
 }

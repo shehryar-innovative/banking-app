@@ -5,42 +5,10 @@
   Compatible with Windows PowerShell 5.1 (.NET Framework); do not use .NET Core-only APIs here.
 #>
 param([string]$BaseUrl = 'http://localhost:5276')
-$ErrorActionPreference = 'Stop'
-Add-Type -AssemblyName System.Net.Http
-$http = [System.Net.Http.HttpClient]::new()
-$script:results = @()
+. (Join-Path $PSScriptRoot '_smoke-common.ps1')
 
-function Call([string]$Method, [string]$Path, $Body = $null, [string]$Token = $null) {
-    $req = [System.Net.Http.HttpRequestMessage]::new([System.Net.Http.HttpMethod]::new($Method), "$BaseUrl$Path")
-    if ($Token) { $req.Headers.Authorization = [System.Net.Http.Headers.AuthenticationHeaderValue]::new('Bearer', $Token) }
-    if ($null -ne $Body) { $req.Content = [System.Net.Http.StringContent]::new(($Body | ConvertTo-Json -Depth 5), [Text.Encoding]::UTF8, 'application/json') }
-    $res = $http.SendAsync($req).GetAwaiter().GetResult()
-    $text = $res.Content.ReadAsStringAsync().GetAwaiter().GetResult()
-    [pscustomobject]@{ Status = [int]$res.StatusCode; Json = $(if ($text) { try { $text | ConvertFrom-Json } catch { $text } }) }
-}
-
-function Check([string]$Name, $Response, [int]$Expected, [scriptblock]$Extra = $null) {
-    $ok = $Response.Status -eq $Expected
-    if ($ok -and $Extra) { $ok = [bool](& $Extra $Response.Json) }
-    $script:results += [pscustomobject]@{ Result = $(if ($ok) { 'PASS' } else { 'FAIL' }); Test = $Name; Expected = $Expected; Got = $Response.Status
-        Detail = $(if (-not $ok -and $Response.Json.title) { $Response.Json.title } else { '' }) }
-}
-
-# Windows PowerShell 5.1 / .NET Framework: no static RandomNumberGenerator.GetBytes, so fill a buffer via Create().
-function NewPassword {
-    $b = New-Object byte[] 12
-    $rng = [Security.Cryptography.RandomNumberGenerator]::Create()
-    try { $rng.GetBytes($b) } finally { $rng.Dispose() }
-    'Pw1' + ([Convert]::ToBase64String($b) -replace '[^A-Za-z0-9]', 'x')
-}
-
-# --- admin login ---
-$adminEmail = Read-Host 'Admin email'
-$sec = Read-Host 'Admin password' -AsSecureString
-$r = Call POST '/api/auth/login' @{ email = $adminEmail; password = [Net.NetworkCredential]::new('', $sec).Password }
-Check 'Admin login' $r 200 { param($j) $j.user.role -eq 'Admin' }
-if ($r.Status -ne 200) { $script:results | Format-Table -AutoSize; exit 1 }
-$admin = $r.Json.token; $adminId = $r.Json.user.id
+$login = Connect-Admin
+$admin = $login.token; $adminId = $login.user.id
 
 Check 'Admin endpoint without token -> 401' (Call GET '/api/admin/overview') 401
 Check 'Overview' (Call GET '/api/admin/overview' -Token $admin) 200
@@ -95,6 +63,4 @@ Check 'Old password rejected after reset' (Call POST '/api/auth/login' @{ email 
 # --- activity ---
 Check 'Audit log: UserCreated entries' (Call GET '/api/admin/audit-logs?action=UserCreated&pageSize=5' -Token $admin) 200 { param($j) $j.total -ge 2 -and $j.items[0].correlationId }
 
-$script:results | Format-Table -AutoSize
-$fail = @($script:results | Where-Object Result -eq 'FAIL').Count
-"{0} passed, {1} failed" -f ($script:results.Count - $fail), $fail
+Write-Results

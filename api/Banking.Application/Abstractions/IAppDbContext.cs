@@ -13,5 +13,8 @@ public interface IAppDbContext
     DbSet<Beneficiary> Beneficiaries { get; }
     DbSet<AuditLog> AuditLogs { get; }
 
+    /// <summary>For explicit DB transactions (e.g. transfers).</summary>
+    Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade Database { get; }
+
     Task<int> SaveChangesAsync(CancellationToken ct = default);
 }
