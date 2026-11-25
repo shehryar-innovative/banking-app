@@ -1,0 +1,65 @@
+# Banking App — Project Context
+
+Secure, role-based banking application. **Deadline: Nov 30, 2026** (developed, tested, deployment-ready).
+Full requirements: `docs/Banking_Application_Project_Objective.pdf`.
+
+## Roles
+- **User** (React Native mobile): transfer funds, balance inquiry, view statement, add beneficiary
+- **Bank** (React web): view transaction logs; cash-in / cash-out reports (daily, weekly, monthly)
+- **Admin** (React web): manage users and banks, oversee system activity
+
+Each role must reach only its own features and data — enforce on the server, not just the UI.
+
+## Stack
+| Layer | Tech |
+|---|---|
+| Web (Bank + Admin) | React + Vite |
+| Mobile (User) | React Native + Expo |
+| API | .NET 10 Web API, EF Core 10, JWT auth |
+| Database | SQL Server 2022 Express |
+
+## Repo layout
+```
+/api     .NET 10 solution
+           Banking.Api            controllers, auth, middleware
+           Banking.Application    services, DTOs, validation
+           Banking.Domain         entities, enums
+           Banking.Infrastructure EF Core DbContext, migrations, repositories
+/web     React (Vite) — Bank + Admin portal
+/mobile  Expo app — User
+/db      seed scripts
+/docs    requirements
+```
+
+## Requirements that shape every feature
+- Validation on both client and server
+- Centralized error handling + logging: clear user-facing messages, traceable internal diagnostics (correlation IDs)
+- Layered architecture: presentation / business / data kept separate
+- Security first: hashed passwords, JWT with role claims, no secrets in code
+- Money: `decimal(18,2)`; transfers run inside a DB transaction (debit + credit + ledger entry atomically)
+
+## Environment (Windows, company laptop)
+- **.NET:** SDKs 10.0.404 and 11.0.100 installed. Pin to .NET 10 via `global.json` (`10.0.404`, rollForward `latestFeature`); target `net10.0`. `dotnet-ef` 10.0.15 installed globally.
+- **Node:** v26.13.1
+- **SQL Server:** default instance on `localhost`, database `BankingDb`, app login `banking_app` (db_owner, dev only).
+  TCP/IP is **disabled** (no admin rights); connect via shared memory. If the API can't connect, use `Server=lpc:localhost`.
+  Connection string template — password comes from user secrets, never committed:
+  `Server=localhost;Database=BankingDb;User Id=banking_app;Password=<secret>;TrustServerCertificate=True;`
+- **Git:** account `shehryar-innovative`, SSH over port 443 (port 22 blocked by the office network). Repo cloned at `G:\Github repos\banking-app`.
+- **Android:** SDK + platform-tools on PATH, hypervisor enabled. Emulator not created yet. Expo Go on a phone also works (phone and laptop on the same Wi-Fi; point the app at the laptop's LAN IP, not localhost).
+- No admin rights: avoid anything that needs elevation.
+
+## Plan
+1. Scaffold solution, web, mobile; first commit — Nov 25
+2. EF entities + migrations, JWT auth with 3 roles — Nov 26
+3. API features, validation, error handling — Nov 27
+4. Web portal + mobile app — Nov 28–29
+5. Testing + deployment-ready handover — Nov 30
+
+## Status
+Environment setup complete. Repo cloned and empty. `BankingDb` exists with no tables. **Next: scaffold.**
+
+## Working style
+- Keep answers concise; prefer compact solutions over verbose ones
+- Say exactly which file and location to change
+- Go step by step and confirm output before moving on
