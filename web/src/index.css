@@ -9,6 +9,8 @@
   --danger-bg: #fdecec;
   --danger: #a12626;
   --badge-bg: #e7eefb;
+  --ok-bg: #e3f4e8;
+  --ok: #1d6b35;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -25,6 +27,8 @@
     --danger-bg: #3a1d1f;
     --danger: #ff9a9a;
     --badge-bg: #23324a;
+    --ok-bg: #1b3324;
+    --ok: #8fd9a6;
   }
 }
 
@@ -77,6 +81,78 @@ button.link { background: none; color: var(--primary); padding: 4px 8px; }
 .stat-label { color: var(--muted); font-size: 0.85rem; }
 .stat-value { font-size: 1.4rem; font-weight: 600; margin-top: 6px; font-variant-numeric: tabular-nums; }
 
+h3 { font-size: 1.05rem; margin: 0 0 8px; }
+h4 { font-size: 0.95rem; margin: 16px 0 6px; }
+.mono { font-family: ui-monospace, Consolas, monospace; }
+.small { font-size: 0.8rem; }
+.nowrap { white-space: nowrap; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+button.secondary { background: var(--badge-bg); color: var(--text); }
+button.danger { background: var(--danger-bg); color: var(--danger); }
+.buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.notice { color: var(--ok); margin: 10px 0 0; }
+
+.badge.ok { background: var(--ok-bg); color: var(--ok); margin-left: 0; }
+.badge.off { background: var(--danger-bg); color: var(--danger); margin-left: 0; }
+td .badge { margin-left: 0; }
+
+.page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.page-head h2 { margin: 0; }
+
+.form-row { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 16px; padding: 16px; }
+.form-row .field { flex: 1 1 180px; }
+.form-row > button { margin-top: 38px; }
+.form-row-full { flex-basis: 100%; }
+.form-row label, .grid-2 label { margin-top: 0; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 16px; margin-top: 8px; }
+.card + .filters, .card { margin-bottom: 16px; }
+
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.filters select { width: auto; }
+.filters input { flex: 1 1 220px; width: auto; }
+
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 0.8rem; }
+tbody tr:last-child td { border-bottom: 0; }
+td input { padding: 5px 8px; }
+td.actions { white-space: nowrap; text-align: right; }
+td.details { max-width: 360px; overflow-wrap: anywhere; }
+table.clickable tbody tr { cursor: pointer; }
+table.clickable tbody tr:hover, tr.selected { background: var(--badge-bg); }
+
+.pager { display: flex; align-items: center; gap: 10px; justify-content: flex-end; margin-top: 10px; font-size: 0.9rem; }
+.pager .muted { margin-right: auto; }
+.pager button { padding: 6px 12px; }
+
+.detail-list { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 8px 0; font-size: 0.9rem; }
+.detail-list dt { color: var(--muted); }
+.detail-list dd { margin: 0; overflow-wrap: anywhere; }
+.modal table { font-size: 0.85rem; }
+.inline-form { margin-top: 14px; }
+
+
 @media (max-width: 600px) {
   .topbar, .content { padding: 12px 16px; }
 }
+
+button.danger-solid { background: var(--danger); color: var(--surface); }
+button.icon { background: none; color: var(--muted); font-size: 1.5rem; line-height: 1; padding: 2px 8px; }
+button.icon:hover { color: var(--text); background: var(--badge-bg); }
+
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100; background: rgba(10, 15, 25, 0.5);
+  display: grid; place-items: center; padding: 16px;
+}
+.modal {
+  width: 100%; max-height: calc(100vh - 32px); overflow-y: auto; text-align: left; white-space: normal;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.modal-head h3 { margin: 0; }
+.modal-actions { justify-content: flex-end; }
+.confirm-box { margin-top: 14px; padding: 12px; border-radius: 8px; background: var(--danger-bg); }
+.confirm-box p { margin: 0; color: var(--danger); }

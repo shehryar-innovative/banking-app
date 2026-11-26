@@ -15,7 +15,11 @@ builder.Services.AddJwtAuth(builder.Configuration);
 builder.Services.AddErrorHandling();
 
 builder.Services.AddControllers()
-    .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter()));
+    .AddJsonOptions(o =>
+    {
+        o.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+        o.JsonSerializerOptions.Converters.Add(new Banking.Api.Json.UtcDateTimeConverter());
+    });
 builder.Services.AddOpenApi();
 
 // Browser clients (web portal). Origins come from config (Cors:AllowedOrigins); mobile apps don't need CORS.

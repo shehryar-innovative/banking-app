@@ -2,7 +2,12 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/useAuth';
 
 const NAV = {
-  Admin: [{ to: '/admin', label: 'Overview', end: true }],
+  Admin: [
+    { to: '/admin', label: 'Overview', end: true },
+    { to: '/admin/banks', label: 'Banks' },
+    { to: '/admin/users', label: 'Users' },
+    { to: '/admin/audit-log', label: 'Audit log' },
+  ],
   Bank: [{ to: '/bank', label: 'Dashboard', end: true }],
 };
 

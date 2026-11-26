@@ -4,6 +4,9 @@ import { RequireRole } from './components/common';
 import PortalLayout from './components/PortalLayout';
 import LoginPage from './pages/LoginPage';
 import AdminHome from './pages/admin/AdminHome';
+import AuditLogPage from './pages/admin/AuditLogPage';
+import BanksPage from './pages/admin/BanksPage';
+import UsersPage from './pages/admin/UsersPage';
 import BankHome from './pages/bank/BankHome';
 
 function Home() {
@@ -31,6 +34,9 @@ export default function App() {
 
       <Route path="/admin" element={<RequireRole roles={['Admin']}><PortalLayout /></RequireRole>}>
         <Route index element={<AdminHome />} />
+        <Route path="banks" element={<BanksPage />} />
+        <Route path="users" element={<UsersPage />} />
+        <Route path="audit-log" element={<AuditLogPage />} />
       </Route>
 
       <Route path="/bank" element={<RequireRole roles={['Bank']}><PortalLayout /></RequireRole>}>
