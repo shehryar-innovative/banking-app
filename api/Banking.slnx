@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Banking.Api.Tests/Banking.Api.Tests.csproj" />
   <Project Path="Banking.Api/Banking.Api.csproj" />
   <Project Path="Banking.Application/Banking.Application.csproj" />
   <Project Path="Banking.Domain/Banking.Domain.csproj" />
