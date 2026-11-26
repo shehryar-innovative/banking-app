@@ -8,7 +8,11 @@ const NAV = {
     { to: '/admin/users', label: 'Users' },
     { to: '/admin/audit-log', label: 'Audit log' },
   ],
-  Bank: [{ to: '/bank', label: 'Dashboard', end: true }],
+  Bank: [
+    { to: '/bank', label: 'Dashboard', end: true },
+    { to: '/bank/transactions', label: 'Transactions' },
+    { to: '/bank/reports', label: 'Cash reports' },
+  ],
 };
 
 export default function PortalLayout() {

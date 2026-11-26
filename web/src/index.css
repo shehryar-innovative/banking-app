@@ -11,6 +11,8 @@
   --badge-bg: #e7eefb;
   --ok-bg: #e3f4e8;
   --ok: #1d6b35;
+  --in: #2a8a4a;
+  --out: #c0503a;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -29,6 +31,8 @@
     --badge-bg: #23324a;
     --ok-bg: #1b3324;
     --ok: #8fd9a6;
+    --in: #5cc47f;
+    --out: #f08a74;
   }
 }
 
@@ -156,3 +160,21 @@ button.icon:hover { color: var(--text); background: var(--badge-bg); }
 .modal-actions { justify-content: flex-end; }
 .confirm-box { margin-top: 14px; padding: 12px; border-radius: 8px; background: var(--danger-bg); }
 .confirm-box p { margin: 0; color: var(--danger); }
+
+.form-row-buttons { display: flex; gap: 8px; margin-top: 24px; }
+.neg { color: var(--danger); }
+
+.tabs { display: flex; gap: 4px; margin-bottom: 12px; }
+.tab { background: none; color: var(--muted); border: 1px solid var(--border); }
+.tab.active { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+
+.badge.flow-in { background: var(--ok-bg); color: var(--ok); }
+.badge.flow-out { background: var(--danger-bg); color: var(--danger); }
+
+.legend { display: flex; gap: 16px; margin: 16px 0 8px; font-size: 0.85rem; color: var(--muted); }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+.swatch.in, .bar.in { background: var(--in); }
+.swatch.out, .bar.out { background: var(--out); }
+.bar-col { width: 30%; min-width: 120px; }
+.bar { height: 6px; border-radius: 3px; min-width: 0; }
+.bar + .bar { margin-top: 3px; }

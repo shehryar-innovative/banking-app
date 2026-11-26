@@ -8,6 +8,8 @@ import AuditLogPage from './pages/admin/AuditLogPage';
 import BanksPage from './pages/admin/BanksPage';
 import UsersPage from './pages/admin/UsersPage';
 import BankHome from './pages/bank/BankHome';
+import CashReportPage from './pages/bank/CashReportPage';
+import TransactionsPage from './pages/bank/TransactionsPage';
 
 function Home() {
   const { user } = useAuth();
@@ -41,6 +43,8 @@ export default function App() {
 
       <Route path="/bank" element={<RequireRole roles={['Bank']}><PortalLayout /></RequireRole>}>
         <Route index element={<BankHome />} />
+        <Route path="transactions" element={<TransactionsPage />} />
+        <Route path="reports" element={<CashReportPage />} />
       </Route>
 
       <Route path="/" element={<Home />} />
