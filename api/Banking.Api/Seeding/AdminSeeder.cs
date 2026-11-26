@@ -1,12 +1,17 @@
+using System.Text.RegularExpressions;
 using Banking.Application.Abstractions;
+using Banking.Application.Admin;
 using Banking.Domain.Entities;
 using Banking.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace Banking.Api.Seeding;
 
-/// <summary>Development only: creates the first Admin from user secrets (Seed:AdminEmail / Seed:AdminPassword).</summary>
-public static class DevSeeder
+/// <summary>
+/// Creates the first Admin from Seed:AdminEmail / Seed:AdminPassword (user secrets in development,
+/// environment variables in production) only when no Admin exists yet. Remove the settings after first start.
+/// </summary>
+public static class AdminSeeder
 {
     public static async Task SeedAsync(IServiceProvider services, IConfiguration config, ILogger logger)
     {
@@ -16,7 +21,13 @@ public static class DevSeeder
 
         using var scope = services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<IAppDbContext>();
-        if (await db.Users.AnyAsync(u => u.Role == UserRole.Admin)) return;
+        if (await db.Users.AnyAsync(u => u.Role == UserRole.Admin))
+        {
+            logger.LogInformation("Admin already exists; Seed settings ignored (they can be removed).");
+            return;
+        }
+        if (!Regex.IsMatch(password, PasswordRule.Pattern))
+            throw new InvalidOperationException($"Seed:AdminPassword is too weak. {PasswordRule.Message}");
 
         var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher>();
         db.Users.Add(new AppUser
@@ -27,6 +38,6 @@ public static class DevSeeder
             Role = UserRole.Admin,
         });
         await db.SaveChangesAsync();
-        logger.LogInformation("Seeded admin user {Email}", email);
+        logger.LogWarning("Seeded first admin {Email}. Remove the Seed settings now.", email);
     }
 }

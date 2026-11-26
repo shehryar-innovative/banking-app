@@ -44,10 +44,9 @@ app.UseExceptionHandler();
 app.UseStatusCodePages(); // empty 401/403/404 bodies become problem JSON with correlationId
 
 if (app.Environment.IsDevelopment())
-{
     app.MapOpenApi().AllowAnonymous();
-    await DevSeeder.SeedAsync(app.Services, app.Configuration, app.Logger);
-}
+
+await AdminSeeder.SeedAsync(app.Services, app.Configuration, app.Logger);
 
 if (!app.Environment.IsDevelopment() && !app.Environment.IsEnvironment("Testing"))
     app.UseHsts(); // browsers must use HTTPS for this host from now on
