@@ -1,4 +1,4 @@
-import { Link, useFocusEffect } from 'expo-router';
+import { Link, router, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, Text, View } from 'react-native';
 import { api } from '../../../api/client';
@@ -14,9 +14,17 @@ function Row({ b, onRemove }) {
         <Text style={styles.muted}>{b.accountHolder} · {b.bankName}</Text>
         <Text style={rowStyles.number}>{formatAccount(b.accountNumber)}</Text>
       </View>
-      <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${b.nickname}`} onPress={() => onRemove(b)} hitSlop={8}>
-        <Text style={{ color: colors.danger, fontWeight: '500' }}>Remove</Text>
-      </Pressable>
+      <View style={{ alignItems: 'flex-end', gap: 14 }}>
+        <Pressable
+          accessibilityRole="button" accessibilityLabel={`Send money to ${b.nickname}`} hitSlop={8}
+          onPress={() => router.navigate({ pathname: '/transfer', params: { to: b.accountNumber } })}
+        >
+          <Text style={{ color: colors.primary, fontWeight: '600' }}>Send</Text>
+        </Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${b.nickname}`} onPress={() => onRemove(b)} hitSlop={8}>
+          <Text style={{ color: colors.danger, fontWeight: '500' }}>Remove</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }

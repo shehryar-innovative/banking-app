@@ -1,4 +1,5 @@
-import { Link } from 'expo-router';
+import { Link, useFocusEffect } from 'expo-router';
+import { useCallback, useRef } from 'react';
 import { FlatList, Pressable, RefreshControl, Text, View } from 'react-native';
 import { useAuth } from '../../../auth/AuthContext';
 import AccountSummary from '../../../components/AccountSummary';
@@ -24,6 +25,12 @@ function AccountCard({ account }) {
 export default function Accounts() {
   const { user } = useAuth();
   const { data, error, loading, refresh } = useApi('/api/customer/accounts');
+  // Refresh balances when returning to this tab (e.g. after a transfer).
+  const firstFocus = useRef(true);
+  useFocusEffect(useCallback(() => {
+    if (firstFocus.current) { firstFocus.current = false; return; }
+    refresh();
+  }, [refresh]));
   const total = (data ?? []).reduce((sum, a) => sum + a.balance, 0);
 
   return (

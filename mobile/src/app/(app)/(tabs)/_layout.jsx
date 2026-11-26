@@ -7,9 +7,10 @@ const icon = (name) => ({ color, size }) => <Ionicons name={name} color={color} 
 export default function AppTabs() {
   return (
     <Tabs screenOptions={{ tabBarActiveTintColor: colors.primary, headerTitleStyle: { fontWeight: '600' } }}>
-      <Tabs.Screen name="index" options={{ title: 'Accounts', tabBarIcon: icon('wallet-outline') }} />
-      <Tabs.Screen name="beneficiaries" options={{ title: 'Beneficiaries', tabBarIcon: icon('people-outline') }} />
-      <Tabs.Screen name="profile" options={{ title: 'Profile', tabBarIcon: icon('person-circle-outline') }} />
+      <Tabs.Screen name="index" options={{ title: 'Accounts', tabBarAccessibilityLabel: 'Accounts', tabBarIcon: icon('wallet-outline') }} />
+      <Tabs.Screen name="transfer" options={{ title: 'Transfer', tabBarAccessibilityLabel: 'Transfer', tabBarIcon: icon('swap-horizontal-outline') }} />
+      <Tabs.Screen name="beneficiaries" options={{ title: 'Beneficiaries', tabBarAccessibilityLabel: 'Beneficiaries', tabBarIcon: icon('people-outline') }} />
+      <Tabs.Screen name="profile" options={{ title: 'Profile', tabBarAccessibilityLabel: 'Profile', tabBarIcon: icon('person-circle-outline') }} />
     </Tabs>
   );
 }
