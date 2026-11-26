@@ -1,6 +1,6 @@
 import { ScrollView, Text } from 'react-native';
-import { useAuth } from '../../auth/AuthContext';
-import { Button, Card, styles } from '../../components/ui';
+import { useAuth } from '../../../auth/AuthContext';
+import { Button, Card, styles } from '../../../components/ui';
 
 export default function Profile() {
   const { user, logout } = useAuth();

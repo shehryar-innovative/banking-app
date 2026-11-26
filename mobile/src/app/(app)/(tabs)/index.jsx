@@ -1,17 +1,23 @@
-import { FlatList, RefreshControl, Text, View } from 'react-native';
-import { useAuth } from '../../auth/AuthContext';
-import { Card, ErrorBox, colors, styles } from '../../components/ui';
-import { formatAccount, formatMoney } from '../../lib/format';
-import { useApi } from '../../lib/useApi';
+import { Link } from 'expo-router';
+import { FlatList, Pressable, RefreshControl, Text, View } from 'react-native';
+import { useAuth } from '../../../auth/AuthContext';
+import AccountSummary from '../../../components/AccountSummary';
+import { Card, ErrorBox, colors, styles } from '../../../components/ui';
+import { formatAccount, formatMoney } from '../../../lib/format';
+import { useApi } from '../../../lib/useApi';
 
 function AccountCard({ account }) {
   return (
-    <Card>
-      <Text style={styles.muted}>{account.bankName} ({account.bankCode})</Text>
-      <Text style={{ fontFamily: 'monospace', fontSize: 16, color: colors.text, marginTop: 4 }}>{formatAccount(account.accountNumber)}</Text>
-      <Text style={{ fontSize: 26, fontWeight: '600', color: colors.text, marginTop: 10 }}>{formatMoney(account.balance)}</Text>
-      <Text style={styles.muted}>Available balance{account.isActive ? '' : ' (account inactive)'}</Text>
-    </Card>
+    <Link href={`/account/${account.id}`} asChild>
+      <Pressable accessibilityRole="button" accessibilityLabel={`Account ${formatAccount(account.accountNumber)}, balance ${formatMoney(account.balance)}. View statement`}>
+        {({ pressed }) => (
+          <Card style={pressed && { opacity: 0.8 }}>
+            <AccountSummary account={account} />
+            <Text style={{ color: colors.primary, marginTop: 10, fontWeight: '500' }}>View statement ›</Text>
+          </Card>
+        )}
+      </Pressable>
+    </Link>
   );
 }
 

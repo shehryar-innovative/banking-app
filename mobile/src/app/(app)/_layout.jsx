@@ -1,14 +1,11 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
-import { Tabs } from 'expo-router';
-import { colors } from '../../components/ui';
+import { Stack } from 'expo-router';
 
-const icon = (name) => ({ color, size }) => <Ionicons name={name} color={color} size={size} />;
-
-export default function AppTabs() {
+// Signed-in area: tabs at the root, detail screens pushed on top.
+export default function AppStack() {
   return (
-    <Tabs screenOptions={{ tabBarActiveTintColor: colors.primary, headerTitleStyle: { fontWeight: '600' } }}>
-      <Tabs.Screen name="index" options={{ title: 'Accounts', tabBarIcon: icon('wallet-outline') }} />
-      <Tabs.Screen name="profile" options={{ title: 'Profile', tabBarIcon: icon('person-circle-outline') }} />
-    </Tabs>
+    <Stack>
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="account/[id]" options={{ title: 'Statement' }} />
+    </Stack>
   );
 }
