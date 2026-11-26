@@ -1,4 +1,4 @@
-import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 export const colors = {
   bg: '#f5f6f8',
@@ -21,7 +21,7 @@ export function Button({ title, onPress, busy, disabled, variant = 'primary' }) 
       accessibilityState={{ disabled: off, busy: !!busy }}
       onPress={onPress}
       disabled={off}
-      style={({ pressed }) => [styles.button, variant === 'secondary' && styles.buttonSecondary, (pressed || off) && { opacity: 0.7 }]}
+      style={({ pressed }) => [styles.button, variant === 'secondary' && styles.buttonSecondary, variant === 'danger' && { backgroundColor: colors.danger }, (pressed || off) && { opacity: 0.7 }]}
     >
       {busy ? (
         <ActivityIndicator color={variant === 'secondary' ? colors.primary : '#fff'} />
@@ -58,6 +58,24 @@ export function ErrorBox({ error }) {
   );
 }
 
+/** In-app confirmation dialog (Alert.alert does not work on web). */
+export function ConfirmDialog({ visible, title, message, confirmLabel = 'Confirm', danger, busy, onConfirm, onCancel }) {
+  return (
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
+      <View style={styles.backdrop}>
+        <View style={styles.dialog} accessibilityViewIsModal>
+          <Text style={[styles.title, { fontSize: 18 }]}>{title}</Text>
+          <Text style={{ color: colors.text, marginVertical: 12 }}>{message}</Text>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            <View style={{ flex: 1 }}><Button title="Cancel" variant="secondary" onPress={onCancel} /></View>
+            <View style={{ flex: 1 }}><Button title={confirmLabel} variant={danger ? 'danger' : 'primary'} busy={busy} onPress={onConfirm} /></View>
+          </View>
+        </View>
+      </View>
+    </Modal>
+  );
+}
+
 export function Card({ children, style }) {
   return <View style={[styles.card, style]}>{children}</View>;
 }
@@ -81,4 +99,6 @@ export const styles = StyleSheet.create({
   alert: { backgroundColor: colors.dangerBg, borderRadius: 8, padding: 12 },
   alertText: { color: colors.danger },
   alertRef: { color: colors.danger, opacity: 0.8, fontSize: 12, marginTop: 4, fontFamily: 'monospace' },
+  backdrop: { flex: 1, backgroundColor: 'rgba(10,15,25,0.5)', justifyContent: 'center', padding: 24 },
+  dialog: { backgroundColor: colors.surface, borderRadius: 14, padding: 20, width: '100%', maxWidth: 420, alignSelf: 'center' },
 });

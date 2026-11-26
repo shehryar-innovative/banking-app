@@ -25,8 +25,9 @@ export default function SignIn() {
     try {
       await login(email.trim(), password);
     } catch (e) {
-      setErrors(fieldErrorsOf(e));
-      setError(e);
+      const fieldErrs = fieldErrorsOf(e);
+      setErrors(fieldErrs);
+      setError(Object.keys(fieldErrs).length ? null : e); // field messages already explain validation errors
       setBusy(false);
     }
   };

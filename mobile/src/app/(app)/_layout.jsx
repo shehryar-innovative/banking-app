@@ -6,6 +6,7 @@ export default function AppStack() {
     <Stack>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="account/[id]" options={{ title: 'Statement' }} />
+      <Stack.Screen name="beneficiaries/new" options={{ title: 'Add beneficiary' }} />
     </Stack>
   );
 }
