@@ -1,3 +1,5 @@
+using Banking.Api.Security;
+using Microsoft.AspNetCore.RateLimiting;
 using Banking.Application.Auth;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -10,6 +12,7 @@ public class AuthController(AuthService auth) : ControllerBase
 {
     [AllowAnonymous]
     [HttpPost("login")]
+    [EnableRateLimiting(RateLimitSetup.LoginPolicy)]
     public async Task<ActionResult<LoginResponse>> Login(LoginRequest req, CancellationToken ct)
     {
         var result = await auth.LoginAsync(req, HttpContext.Connection.RemoteIpAddress?.ToString(), HttpContext.TraceIdentifier, ct);

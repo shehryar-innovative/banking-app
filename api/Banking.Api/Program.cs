@@ -1,6 +1,7 @@
 using Banking.Api.Auth;
 using Banking.Api.Errors;
 using Banking.Api.Middleware;
+using Banking.Api.Security;
 using Banking.Api.Seeding;
 using Banking.Application;
 using Banking.Infrastructure;
@@ -13,6 +14,10 @@ builder.Services.AddInfrastructure(
 builder.Services.AddApplication();
 builder.Services.AddJwtAuth(builder.Configuration);
 builder.Services.AddErrorHandling();
+builder.Services.AddLoginRateLimit(builder.Configuration);
+
+// JSON API: small bodies only (Kestrel default is 30 MB).
+builder.WebHost.ConfigureKestrel(k => k.Limits.MaxRequestBodySize = 1024 * 1024);
 
 builder.Services.AddControllers()
     .AddJsonOptions(o =>
@@ -33,6 +38,7 @@ builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
 var app = builder.Build();
 
 app.UseMiddleware<CorrelationIdMiddleware>();
+app.UseMiddleware<SecurityHeadersMiddleware>();
 app.UseCors();
 app.UseExceptionHandler();
 app.UseStatusCodePages(); // empty 401/403/404 bodies become problem JSON with correlationId
@@ -43,9 +49,12 @@ if (app.Environment.IsDevelopment())
     await DevSeeder.SeedAsync(app.Services, app.Configuration, app.Logger);
 }
 
+if (!app.Environment.IsDevelopment() && !app.Environment.IsEnvironment("Testing"))
+    app.UseHsts(); // browsers must use HTTPS for this host from now on
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseRateLimiter();
 app.MapControllers();
 
 app.Run();

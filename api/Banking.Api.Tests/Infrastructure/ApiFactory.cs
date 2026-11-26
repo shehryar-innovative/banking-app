@@ -36,6 +36,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         // UseSetting values are visible to Program's early configuration reads.
         builder.UseSetting("ConnectionStrings:BankingDb", ConnectionString);
         builder.UseSetting("Jwt:Key", Convert.ToBase64String(RandomNumberGenerator.GetBytes(32)));
+        builder.UseSetting("RateLimiting:Login:PermitLimit", "100000"); // tests sign in a lot; SecurityTests checks the real limit
         builder.ConfigureLogging(l => l.SetMinimumLevel(LogLevel.Warning));
         builder.ConfigureTestServices(s => s.AddControllers().AddApplicationPart(typeof(ThrowingController).Assembly));
     }
