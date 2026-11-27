@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ErrorMessage, Field, PageHeader, Pager } from '../../components/common';
 import { formatDateTime, formatMoney } from '../../lib/format';
 import { useApi } from '../../lib/useApi';
-import { serverFieldErrors } from '../../lib/validation';
+import { EARLIEST_DATE, dateRangeErrors, serverFieldErrors, todayUtc } from '../../lib/validation';
 
 const PAGE_SIZE = 25;
 const EMPTY = { from: '', to: '', type: '', accountNumber: '', reference: '' };
@@ -29,8 +29,7 @@ export default function TransactionsPage() {
   const apply = (e) => {
     e.preventDefault();
     const f = { ...form, accountNumber: form.accountNumber.trim(), reference: form.reference.trim() };
-    const errs = {};
-    if (f.from && f.to && f.from > f.to) errs.to = 'Must be on or after the start date.';
+    const errs = dateRangeErrors(f, todayUtc());
     if (f.accountNumber && !/^\d{12}$/.test(f.accountNumber)) errs.accountNumber = 'Account number must be 12 digits.';
     if (f.reference.length > 40) errs.reference = 'At most 40 characters.';
     setFormError(errs);
@@ -45,8 +44,8 @@ export default function TransactionsPage() {
     <>
       <PageHeader eyebrow="All money movements involving your bank" title="Transactions" />
       <form className="card form-row" onSubmit={apply} noValidate>
-        <Field label="From (UTC)" name="from" type="date" value={form.from} onChange={set('from')} error={shown.from} />
-        <Field label="To (UTC)" name="to" type="date" value={form.to} onChange={set('to')} error={shown.to} />
+        <Field label="From (UTC)" name="from" type="date" min={EARLIEST_DATE} max={form.to || todayUtc()} value={form.from} onChange={set('from')} error={shown.from} />
+        <Field label="To (UTC)" name="to" type="date" min={form.from || EARLIEST_DATE} max={todayUtc()} value={form.to} onChange={set('to')} error={shown.to} />
         <Field label="Type" name="type" value={form.type} onChange={set('type')}>
           <option value="">All types</option>
           <option value="Transfer">Transfer</option>

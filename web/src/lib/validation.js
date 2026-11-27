@@ -12,6 +12,34 @@ export const rules = {
   },
 };
 
+/** Oldest date a filter may use (same as the server's DateRules.Earliest). */
+export const EARLIEST_DATE = '2000-01-01';
+const pad = (n) => String(n).padStart(2, '0');
+/** Today as yyyy-mm-dd in UTC (bank reports and logs use UTC days). */
+export const todayUtc = () => new Date().toISOString().slice(0, 10);
+/** Today as yyyy-mm-dd in the viewer's time zone (audit log filters use local days). */
+export const todayLocal = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+};
+
+/**
+ * Checks a { from, to } pair of yyyy-mm-dd strings (empty = not set): no date before 2000-01-01,
+ * none after `today`, and from on or before to. Returns { from?, to? } messages.
+ */
+export function dateRangeErrors({ from, to }, today) {
+  const one = (v) => {
+    if (!v) return null;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || Number.isNaN(Date.parse(v))) return 'Enter a valid date.';
+    if (v < EARLIEST_DATE) return 'Date must be on or after 1 January 2000.';
+    if (v > today) return 'Date cannot be in the future.';
+    return null;
+  };
+  const errs = check({ from: one(from), to: one(to) });
+  if (!errs.from && !errs.to && from && to && from > to) errs.to = 'Must be on or after the start date.';
+  return errs;
+}
+
 /** Runs { field: errorOrNull } and returns only the failures. */
 export function check(results) {
   return Object.fromEntries(Object.entries(results).filter(([, e]) => e));

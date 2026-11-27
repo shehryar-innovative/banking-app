@@ -9,6 +9,7 @@ public class ActivityService(IAppDbContext db)
 {
     public async Task<PagedResult<AuditLogDto>> AuditLogsAsync(AuditLogQuery q, CancellationToken ct)
     {
+        DateRules.CheckInstants(q.From, q.To);
         var logs = db.AuditLogs.AsQueryable();
         if (q.From is { } from) logs = logs.Where(l => l.CreatedAt >= from);
         if (q.To is { } to) logs = logs.Where(l => l.CreatedAt < to);

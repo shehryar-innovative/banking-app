@@ -25,6 +25,7 @@ public class CustomerService(IAppDbContext db, ICurrentUser me)
                           .FirstOrDefaultAsync(ct)
                       ?? throw new NotFoundException("Account not found.");
 
+        DateRules.CheckDates(q.From, q.To);
         var to = (q.To ?? DateTime.UtcNow).Date;
         var from = (q.From ?? to.AddDays(-30)).Date;
         if (from > to) throw new ValidationException("From", "From date must be on or before To date.");

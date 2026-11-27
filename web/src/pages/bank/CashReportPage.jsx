@@ -3,7 +3,7 @@ import { ErrorMessage, Field, PageHeader, StatCard } from '../../components/comm
 import { Icon } from '../../components/icons';
 import { formatMoney } from '../../lib/format';
 import { useApi } from '../../lib/useApi';
-import { serverFieldErrors } from '../../lib/validation';
+import { EARLIEST_DATE, dateRangeErrors, serverFieldErrors, todayUtc } from '../../lib/validation';
 
 const PERIODS = ['Daily', 'Weekly', 'Monthly'];
 const DEFAULT_RANGE = { Daily: 'last 30 days', Weekly: 'last 12 weeks', Monthly: 'last 12 months' };
@@ -36,11 +36,10 @@ export default function CashReportPage() {
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
   const apply = (e) => {
     e.preventDefault();
-    const errs = {};
-    if (form.from && form.to) {
+    const errs = dateRangeErrors(form, todayUtc());
+    if (!Object.keys(errs).length && form.from && form.to) {
       const days = (Date.parse(form.to) - Date.parse(form.from)) / DAY_MS;
-      if (days < 0) errs.to = 'Must be on or after the start date.';
-      else if (days > (period === 'Daily' ? 366 : 3 * 366))
+      if (days > (period === 'Daily' ? 366 : 3 * 366))
         errs.from = period === 'Daily' ? 'A daily report can cover at most one year.' : 'A weekly or monthly report can cover at most three years.';
     }
     setFormError(errs);
@@ -65,8 +64,8 @@ export default function CashReportPage() {
       </div>
 
       <form className="card form-row" onSubmit={apply} noValidate>
-        <Field label="From (UTC)" name="from" type="date" value={form.from} onChange={set('from')} error={shown.from} />
-        <Field label="To (UTC)" name="to" type="date" value={form.to} onChange={set('to')} error={shown.to} />
+        <Field label="From (UTC)" name="from" type="date" min={EARLIEST_DATE} max={form.to || todayUtc()} value={form.from} onChange={set('from')} error={shown.from} />
+        <Field label="To (UTC)" name="to" type="date" min={form.from || EARLIEST_DATE} max={todayUtc()} value={form.to} onChange={set('to')} error={shown.to} />
         <div className="form-row-buttons">
           <button type="submit">Apply</button>
           <button type="button" className="secondary" onClick={reset}>Reset</button>

@@ -39,6 +39,7 @@ public class BankPortalService(IAppDbContext db, ICurrentUser me)
     public async Task<PagedResult<TransactionLogDto>> TransactionLogsAsync(TransactionLogQuery q, CancellationToken ct)
     {
         var bankId = MyBankId;
+        DateRules.CheckDates(q.From, q.To);
         if (q.From > q.To) throw new ValidationException("From", "From date must be on or before To date.");
 
         var txns = db.Transactions.Where(t =>
@@ -93,6 +94,7 @@ public class BankPortalService(IAppDbContext db, ICurrentUser me)
     public async Task<CashReportDto> CashReportAsync(CashReportQuery q, CancellationToken ct)
     {
         var bankId = MyBankId;
+        DateRules.CheckDates(q.From, q.To);
         var bank = await db.Banks.Where(b => b.Id == bankId).Select(b => new { b.Name, b.Code }).FirstAsync(ct);
 
         var to = (q.To ?? DateTime.UtcNow).Date;

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ErrorMessage, Field, PageHeader, Pager } from '../../components/common';
 import { formatDateTime } from '../../lib/format';
 import { useApi } from '../../lib/useApi';
+import { EARLIEST_DATE, dateRangeErrors, serverFieldErrors, todayLocal } from '../../lib/validation';
 
 const ACTIONS = [
   'Login', 'LoginFailed', 'BankCreated', 'BankUpdated', 'UserCreated', 'UserUpdated', 'PasswordReset',
@@ -33,10 +34,10 @@ export default function AuditLogPage() {
   });
 
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+  const shown = { ...serverFieldErrors(error), ...formError };
   const apply = (e) => {
     e.preventDefault();
-    const errs = {};
-    if (form.from && form.to && form.from > form.to) errs.to = 'Must be on or after the start date.';
+    const errs = dateRangeErrors(form, todayLocal());
     if (form.userId && !/^\d{1,9}$/.test(form.userId.trim())) errs.userId = 'Enter a numeric user ID.';
     setFormError(errs);
     if (Object.keys(errs).length) return;
@@ -48,13 +49,13 @@ export default function AuditLogPage() {
     <>
       <PageHeader eyebrow="Sign-ins and every change, with references" title="Audit log" />
       <form className="card form-row" onSubmit={apply} noValidate>
-        <Field label="From" name="from" type="date" value={form.from} onChange={set('from')} />
-        <Field label="To" name="to" type="date" value={form.to} onChange={set('to')} error={formError.to} />
+        <Field label="From" name="from" type="date" min={EARLIEST_DATE} max={form.to || todayLocal()} value={form.from} onChange={set('from')} error={shown.from} />
+        <Field label="To" name="to" type="date" min={form.from || EARLIEST_DATE} max={todayLocal()} value={form.to} onChange={set('to')} error={shown.to} />
         <Field label="Action" name="action" value={form.action} onChange={set('action')}>
           <option value="">All actions</option>
           {ACTIONS.map((a) => <option key={a} value={a}>{a}</option>)}
         </Field>
-        <Field label="User ID" name="userId" inputMode="numeric" value={form.userId} onChange={set('userId')} error={formError.userId} />
+        <Field label="User ID" name="userId" inputMode="numeric" value={form.userId} onChange={set('userId')} error={shown.userId} />
         <button type="submit">Apply</button>
       </form>
 
