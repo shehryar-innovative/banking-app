@@ -1,8 +1,8 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, Text } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { api, fieldErrorsOf } from '../../../api/client';
-import { Button, Card, ErrorBox, Input, colors, styles } from '../../../components/ui';
+import { Button, Card, ErrorBox, Input, Text, colors, styles } from '../../../components/ui';
 import { formatAccount } from '../../../lib/format';
 
 export default function AddBeneficiary() {

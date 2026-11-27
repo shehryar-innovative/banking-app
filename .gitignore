@@ -485,3 +485,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Local guide PDF: contains test passwords for the dev database. Never commit.
+Docs/Banking_App_Guide.pdf

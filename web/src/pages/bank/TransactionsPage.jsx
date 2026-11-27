@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { ErrorMessage, Field, Pager } from '../../components/common';
+import { ErrorMessage, Field, PageHeader, Pager } from '../../components/common';
 import { formatDateTime, formatMoney } from '../../lib/format';
 import { useApi } from '../../lib/useApi';
 import { serverFieldErrors } from '../../lib/validation';
 
 const PAGE_SIZE = 25;
 const EMPTY = { from: '', to: '', type: '', accountNumber: '', reference: '' };
-const DIRECTION = { In: 'Cash-in', Out: 'Cash-out', Internal: 'Internal' };
+const DIRECTION = { In: 'Cash in', Out: 'Cash out', Internal: 'Internal' };
 
 function AccountCell({ number, bankCode }) {
   if (!number) return <span className="muted">-</span>;
@@ -43,7 +43,7 @@ export default function TransactionsPage() {
 
   return (
     <>
-      <h2>Transaction logs</h2>
+      <PageHeader eyebrow="All money movements involving your bank" title="Transactions" />
       <form className="card form-row" onSubmit={apply} noValidate>
         <Field label="From (UTC)" name="from" type="date" value={form.from} onChange={set('from')} error={shown.from} />
         <Field label="To (UTC)" name="to" type="date" value={form.to} onChange={set('to')} error={shown.to} />

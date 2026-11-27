@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { ApiError } from '../api/client';
 import { ErrorMessage } from '../components/common';
+import { Icon } from '../components/icons';
 import { HOME_BY_ROLE, useAuth } from '../auth/useAuth';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -58,9 +59,27 @@ export default function LoginPage() {
 
   return (
     <div className="login-wrap">
-      <form className="card login-card" onSubmit={onSubmit} noValidate>
-        <h1>Banking Portal</h1>
-        <p className="muted">Sign in as Bank staff or Admin</p>
+      <section className="login-brand">
+        <div className="brand">
+          <span className="brand-mark" aria-hidden="true">B</span>
+          <span className="brand-text">
+            <span className="brand-name">Banking App</span>
+            <span className="brand-sub">Bank &amp; Admin portal</span>
+          </span>
+        </div>
+        <div>
+          <h1>Banking operations, in one secure place.</h1>
+          <p>Monitor transactions, run cash reports and manage banks and users.</p>
+        </div>
+        <div className="login-points">
+          <span><Icon name="lock" /> Role-based access, enforced on the server</span>
+          <span><Icon name="shield" /> Every action recorded in the audit log</span>
+        </div>
+      </section>
+      <div className="login-main">
+      <form className="login-card" onSubmit={onSubmit} noValidate>
+        <h2>Sign in</h2>
+        <p className="muted">Bank staff and administrators</p>
         <ErrorMessage error={error} />
 
         <label htmlFor="email">Email</label>
@@ -75,6 +94,7 @@ export default function LoginPage() {
 
         <button type="submit" disabled={busy}>{busy ? 'Signing in...' : 'Sign in'}</button>
       </form>
+      </div>
     </div>
   );
 }

@@ -1,8 +1,8 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
 import { api, fieldErrorsOf } from '../../../api/client';
-import { Button, Card, ErrorBox, Input, colors, styles } from '../../../components/ui';
+import { Button, Card, ErrorBox, Input, Text, colors, styles } from '../../../components/ui';
 import { formatAccount, formatDateTime, formatMoney } from '../../../lib/format';
 import { useApi } from '../../../lib/useApi';
 
@@ -17,8 +17,8 @@ function Chip({ label, sub, selected, onPress }) {
       onPress={onPress}
       style={[t.chip, selected && t.chipActive]}
     >
-      <Text style={[t.chipLabel, selected && { color: '#fff' }]}>{label}</Text>
-      {sub ? <Text style={[t.chipSub, selected && { color: '#e7eefb' }]}>{sub}</Text> : null}
+      <Text style={[t.chipLabel, selected && { color: colors.heroInk }]}>{label}</Text>
+      {sub ? <Text style={[t.chipSub, selected && { color: colors.heroSoftInk }]}>{sub}</Text> : null}
     </Pressable>
   );
 }
@@ -202,13 +202,13 @@ export default function Transfer() {
 }
 
 const t = {
-  section: { fontSize: 15, fontWeight: '600', color: colors.text, marginTop: 4 },
+  section: styles.section,
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: colors.surface },
-  chipActive: { backgroundColor: colors.primary, borderColor: colors.primary },
+  chip: { borderWidth: 1, borderColor: colors.border, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 10, backgroundColor: colors.surface },
+  chipActive: { backgroundColor: colors.hero, borderColor: colors.hero },
   chipLabel: { color: colors.text, fontWeight: '600', fontSize: 14 },
   chipSub: { color: colors.muted, fontSize: 12, marginTop: 2 },
-  row: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, paddingVertical: 6 },
-  rowValue: { color: colors.text, flexShrink: 1, textAlign: 'right' },
-  bigAmount: { fontSize: 30, fontWeight: '700', color: colors.text, marginVertical: 8 },
+  row: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: colors.border },
+  rowValue: { color: colors.text, flexShrink: 1, textAlign: 'right', fontWeight: '500' },
+  bigAmount: { fontSize: 34, fontWeight: '600', letterSpacing: -0.8, color: colors.text, marginVertical: 8 },
 };

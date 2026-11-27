@@ -18,8 +18,8 @@ function Home() {
 
 function Message({ title, text }) {
   return (
-    <div className="login-wrap">
-      <div className="card login-card">
+    <div className="message-wrap">
+      <div className="card">
         <h1>{title}</h1>
         <p className="muted">{text}</p>
         <Link to="/">Go to my home page</Link>

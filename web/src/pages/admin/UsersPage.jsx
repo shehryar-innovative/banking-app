@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { api } from '../../api/client';
 import { useAuth } from '../../auth/useAuth';
-import { ErrorMessage, Field, Modal, Pager, StatusBadge } from '../../components/common';
+import { ErrorMessage, Field, Modal, PageHeader, Pager, StatusBadge } from '../../components/common';
 import { formatDateTime, formatMoney } from '../../lib/format';
 import { useApi } from '../../lib/useApi';
 import { check, rules, serverFieldErrors } from '../../lib/validation';
@@ -227,10 +227,9 @@ export default function UsersPage() {
 
   return (
     <>
-      <div className="page-head">
-        <h2>Users</h2>
+      <PageHeader eyebrow="Customers, bank staff and administrators" title="Users">
         {!creating && <button onClick={() => { setCreating(true); setSelected(null); }}>New user</button>}
-      </div>
+      </PageHeader>
 
       {creating && (
         <NewUserForm

@@ -88,11 +88,25 @@ export function StatusBadge({ active }) {
   return <span className={`badge ${active ? 'ok' : 'off'}`}>{active ? 'Active' : 'Inactive'}</span>;
 }
 
-export function StatCard({ label, value }) {
+export function StatCard({ label, value, sub, subClass = '' }) {
   return (
     <div className="stat">
       <div className="stat-label">{label}</div>
       <div className="stat-value">{value}</div>
+      {sub && <div className={`stat-sub ${subClass}`}>{sub}</div>}
+    </div>
+  );
+}
+
+/** Page title row: small eyebrow line, title, and optional action buttons on the right. */
+export function PageHeader({ eyebrow, title, children }) {
+  return (
+    <div className="page-head">
+      <div>
+        {eyebrow && <div className="page-eyebrow">{eyebrow}</div>}
+        <h1>{title}</h1>
+      </div>
+      {children && <div className="page-actions">{children}</div>}
     </div>
   );
 }

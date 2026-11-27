@@ -1,9 +1,9 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, View } from 'react-native';
 import { api } from '../../../api/client';
 import AccountSummary from '../../../components/AccountSummary';
-import { Card, ErrorBox, colors, styles } from '../../../components/ui';
+import { ErrorBox, Text, colors, styles } from '../../../components/ui';
 import { formatAccount, formatDateTime, formatMoney } from '../../../lib/format';
 
 const RANGES = [
@@ -95,7 +95,7 @@ export default function Statement() {
       refreshControl={<RefreshControl refreshing={loading && !!s} onRefresh={refresh} />}
       ListHeaderComponent={
         <View style={{ gap: 12 }}>
-          {s && <Card><AccountSummary account={s.account} /></Card>}
+          {s && <AccountSummary account={s.account} />}
           <View style={lineStyles.chips} accessibilityRole="tablist">
             {RANGES.map((r) => (
               <Pressable
@@ -106,7 +106,7 @@ export default function Statement() {
                 onPress={() => pickRange(r.days)}
                 style={[lineStyles.chip, days === r.days && lineStyles.chipActive]}
               >
-                <Text style={[lineStyles.chipText, days === r.days && { color: '#fff' }]}>{r.label}</Text>
+                <Text style={[lineStyles.chipText, days === r.days && { color: colors.heroInk }]}>{r.label}</Text>
               </Pressable>
             ))}
           </View>
@@ -141,7 +141,7 @@ export default function Statement() {
 
 const lineStyles = {
   row: {
-    flexDirection: 'row', backgroundColor: colors.surface, borderRadius: 10, borderWidth: 1, borderColor: colors.border,
+    flexDirection: 'row', backgroundColor: colors.surface, borderRadius: 14, borderWidth: 1, borderColor: colors.border,
     paddingHorizontal: 14, paddingVertical: 12,
   },
   title: { fontSize: 15, fontWeight: '500', color: colors.text },
@@ -149,9 +149,9 @@ const lineStyles = {
   ref: { fontSize: 11, color: colors.muted, marginTop: 2, fontFamily: 'monospace' },
   amount: { fontSize: 16, fontWeight: '600' },
   chips: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
-  chip: { borderWidth: 1, borderColor: colors.border, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7, backgroundColor: colors.surface },
-  chipActive: { backgroundColor: colors.primary, borderColor: colors.primary },
-  chipText: { color: colors.text, fontSize: 14 },
-  totals: { flexDirection: 'row', backgroundColor: colors.surface, borderRadius: 10, borderWidth: 1, borderColor: colors.border, padding: 14 },
+  chip: { borderWidth: 1, borderColor: colors.border, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, backgroundColor: colors.surface },
+  chipActive: { backgroundColor: colors.hero, borderColor: colors.hero },
+  chipText: { color: colors.text, fontSize: 14, fontWeight: '500' },
+  totals: { flexDirection: 'row', backgroundColor: colors.surface, borderRadius: 14, borderWidth: 1, borderColor: colors.border, padding: 14 },
   total: { fontSize: 18, fontWeight: '600', color: colors.text, marginTop: 2 },
 };

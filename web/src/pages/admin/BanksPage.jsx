@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { api } from '../../api/client';
-import { ConfirmDialog, ErrorMessage, Field, StatusBadge } from '../../components/common';
+import { ConfirmDialog, ErrorMessage, Field, PageHeader, StatusBadge } from '../../components/common';
 import { formatDateTime } from '../../lib/format';
 import { useApi } from '../../lib/useApi';
 import { check, rules, serverFieldErrors } from '../../lib/validation';
@@ -127,7 +127,7 @@ export default function BanksPage() {
 
   return (
     <>
-      <h2>Banks</h2>
+      <PageHeader eyebrow="Banks on the platform and their staff and accounts" title="Banks" />
       <AddBankForm onAdded={reload} />
       <ErrorMessage error={error} />
       {loading && !data && <p className="muted">Loading...</p>}

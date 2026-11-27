@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ErrorMessage, Field, StatCard } from '../../components/common';
+import { ErrorMessage, Field, PageHeader, StatCard } from '../../components/common';
+import { Icon } from '../../components/icons';
 import { formatMoney } from '../../lib/format';
 import { useApi } from '../../lib/useApi';
 import { serverFieldErrors } from '../../lib/validation';
@@ -51,10 +52,9 @@ export default function CashReportPage() {
 
   return (
     <>
-      <div className="page-head">
-        <h2>Cash-in / cash-out report</h2>
-        {data && <button className="secondary" onClick={() => downloadCsv(data)}>Download CSV</button>}
-      </div>
+      <PageHeader eyebrow={data ? `${data.bankName} · ${data.period} · ${dateOnly(data.from)} to ${dateOnly(data.to)} (UTC)` : 'Cash-in and cash-out by period'} title="Cash reports">
+        {data && <button onClick={() => downloadCsv(data)}><Icon name="download" size={16} /> Export CSV</button>}
+      </PageHeader>
 
       <div className="tabs" role="tablist" aria-label="Report period">
         {PERIODS.map((p) => (
@@ -80,16 +80,13 @@ export default function CashReportPage() {
       {loading && !data && <p className="muted">Loading...</p>}
       {data && (
         <>
-          <p className="muted">
-            {data.bankName} ({data.bankCode}) &middot; {data.period} &middot; {dateOnly(data.from)} to {dateOnly(data.to)}
-          </p>
           <div className="stats">
             <StatCard label={`Cash-in (${data.inCount})`} value={formatMoney(data.totalCashIn)} />
             <StatCard label={`Cash-out (${data.outCount})`} value={formatMoney(data.totalCashOut)} />
             <StatCard label="Net" value={formatMoney(data.net)} />
           </div>
 
-          <div className="legend">
+          <div className="legend" style={{ marginBottom: 8 }}>
             <span><i className="swatch in" /> Cash-in</span>
             <span><i className="swatch out" /> Cash-out</span>
           </div>

@@ -1,13 +1,15 @@
-import { ErrorMessage, StatCard } from '../../components/common';
-import { formatMoney } from '../../lib/format';
+import { useAuth } from '../../auth/useAuth';
+import { ErrorMessage, PageHeader, StatCard } from '../../components/common';
+import { formatMoney, greeting, longDate } from '../../lib/format';
 import { useApi } from '../../lib/useApi';
 
 export default function AdminHome() {
+  const { user } = useAuth();
   const { data, error, loading } = useApi('/api/admin/overview');
 
   return (
     <>
-      <h2>System overview</h2>
+      <PageHeader eyebrow={`System overview · ${longDate()}`} title={`${greeting()}, ${user.fullName.split(' ')[0]}`} />
       <ErrorMessage error={error} />
       {loading && <p className="muted">Loading...</p>}
       {data && (

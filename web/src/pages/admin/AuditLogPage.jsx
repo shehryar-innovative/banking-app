@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ErrorMessage, Field, Pager } from '../../components/common';
+import { ErrorMessage, Field, PageHeader, Pager } from '../../components/common';
 import { formatDateTime } from '../../lib/format';
 import { useApi } from '../../lib/useApi';
 
@@ -46,7 +46,7 @@ export default function AuditLogPage() {
 
   return (
     <>
-      <h2>Audit log</h2>
+      <PageHeader eyebrow="Sign-ins and every change, with references" title="Audit log" />
       <form className="card form-row" onSubmit={apply} noValidate>
         <Field label="From" name="from" type="date" value={form.from} onChange={set('from')} />
         <Field label="To" name="to" type="date" value={form.to} onChange={set('to')} error={formError.to} />
