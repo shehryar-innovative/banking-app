@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { ActivityIndicator, Modal, Pressable, Text as RNText, StyleSheet, TextInput, View } from 'react-native';
 
 /** Emerald & Mint theme (same palette as the web portal). */
@@ -97,7 +98,7 @@ export function Input({ label, error, icon, right, style, ...props }) {
 export function Logo({ size = 44 }) {
   return (
     <View style={{ width: size, height: size, borderRadius: size * 0.25, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' }}>
-      <Ionicons name="library" size={size * 0.5} color={colors.accentInk} />
+      <MaterialCommunityIcons name="bank-outline" size={size * 0.56} color={colors.accentInk} />
     </View>
   );
 }

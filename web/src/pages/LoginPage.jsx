@@ -5,11 +5,6 @@ import { ErrorMessage } from '../components/common';
 import { Icon, Logo } from '../components/icons';
 
 const YEAR = new Date().getFullYear();
-const FEATURES = [
-  { icon: 'list', title: 'Transaction logs', text: 'Every transfer in and out of your bank, with filters.' },
-  { icon: 'chart', title: 'Cash reports', text: 'Daily, weekly and monthly totals, with CSV export.' },
-  { icon: 'users', title: 'Banks & users', text: 'Create banks and staff, reset passwords, audit activity.' },
-];
 import { HOME_BY_ROLE, useAuth } from '../auth/useAuth';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -75,7 +70,6 @@ export default function LoginPage() {
             <span className="brand-sub">Bank &amp; Admin portal</span>
           </span>
         </div>
-        <span className="auth-pill"><Icon name="lock" size={14} /> Secure sign-in</span>
       </header>
 
       <main className="auth-main">
@@ -83,15 +77,6 @@ export default function LoginPage() {
           <span className="auth-eyebrow">For bank staff and administrators</span>
           <h1>Banking operations, in one secure place.</h1>
           <p>Monitor every transaction, run cash-in and cash-out reports, and manage banks and users from a single portal.</p>
-          <div className="auth-features">
-            {FEATURES.map((f) => (
-              <div className="auth-feature" key={f.title}>
-                <span className="auth-feature-icon"><Icon name={f.icon} /></span>
-                <strong>{f.title}</strong>
-                <span>{f.text}</span>
-              </div>
-            ))}
-          </div>
         </section>
 
         <form className="auth-card" onSubmit={onSubmit} noValidate>
