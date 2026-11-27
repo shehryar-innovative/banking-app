@@ -4,6 +4,7 @@ import { ApiError } from '../api/client';
 import { ErrorMessage } from '../components/common';
 import { Icon, Logo } from '../components/icons';
 
+const YEAR = new Date().getFullYear();
 const FEATURES = [
   { icon: 'list', title: 'Transaction logs', text: 'Every transfer in and out of your bank, with filters.' },
   { icon: 'chart', title: 'Cash reports', text: 'Daily, weekly and monthly totals, with CSV export.' },
@@ -133,7 +134,7 @@ export default function LoginPage() {
       </main>
 
       <footer className="auth-foot">
-        <span>© {new Date().getFullYear()} Banking App</span>
+        <span>© {YEAR} Banking App</span>
         <span><Icon name="shield" size={14} /> Role-based access · every sign-in is recorded</span>
       </footer>
     </div>
