@@ -10,7 +10,23 @@ const PATHS = {
   download: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3',
   calendar: 'M3 4h18v18H3zM16 2v4M8 2v4M3 10h18',
   lock: 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
+  mail: 'M3 5h18v14H3zM3 7l9 6 9-6',
+  eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  eyeOff: 'M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2',
+  arrowRight: 'M5 12h14M13 6l6 6-6 6',
+  phone: 'M7 2h10v20H7zM11 18h2',
 };
+
+/** App logo: jade tile with a bank-building mark. */
+export function Logo({ size = 36 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
+      <rect width="40" height="40" rx="10" fill="var(--accent)" />
+      <path d="M10 30h20M11 17h18M20 9l10 6H10zM13.5 17v10M18 17v10M22 17v10M26.5 17v10" fill="none"
+        stroke="var(--accent-ink)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export function Icon({ name, size = 18 }) {
   return (

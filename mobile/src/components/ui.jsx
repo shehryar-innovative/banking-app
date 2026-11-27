@@ -1,3 +1,4 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { ActivityIndicator, Modal, Pressable, Text as RNText, StyleSheet, TextInput, View } from 'react-native';
 
 /** Emerald & Mint theme (same palette as the web portal). */
@@ -72,17 +73,31 @@ export function Button({ title, onPress, busy, disabled, variant = 'primary' }) 
   );
 }
 
-export function Input({ label, error, ...props }) {
+/** Labelled text field. Optional `icon` (Ionicons name) on the left and `right` element (e.g. a show-password button). */
+export function Input({ label, error, icon, right, style, ...props }) {
   return (
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>
-      <TextInput
-        accessibilityLabel={label}
-        placeholderTextColor="#8a9a93"
-        style={[styles.input, error && { borderColor: colors.danger }]}
-        {...props}
-      />
+      <View style={[styles.inputBox, error && { borderColor: colors.danger }, style]}>
+        {icon ? <Ionicons name={icon} size={19} color={colors.muted} style={{ marginLeft: 14 }} /> : null}
+        <TextInput
+          accessibilityLabel={label}
+          placeholderTextColor="#8a9a93"
+          style={[styles.input, icon && { paddingLeft: 10 }]}
+          {...props}
+        />
+        {right}
+      </View>
       {error ? <Text style={styles.fieldError}>{error}</Text> : null}
+    </View>
+  );
+}
+
+/** App logo: jade tile with a bank-building mark (same as the web portal). */
+export function Logo({ size = 44 }) {
+  return (
+    <View style={{ width: size, height: size, borderRadius: size * 0.25, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' }}>
+      <Ionicons name="library" size={size * 0.5} color={colors.accentInk} />
     </View>
   );
 }
@@ -144,9 +159,13 @@ export const styles = StyleSheet.create({
   card: { backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.border, padding: 18 },
   field: { marginBottom: 14 },
   label: { fontSize: 13, fontWeight: '500', color: colors.text, marginBottom: 6 },
+  inputBox: {
+    flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: colors.border, borderRadius: 12,
+    height: 50, backgroundColor: colors.surface,
+  },
   input: {
-    borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 14, height: 50,
-    fontSize: 16, color: colors.text, backgroundColor: colors.surface, fontFamily: fonts.regular,
+    flex: 1, alignSelf: 'stretch', paddingHorizontal: 14, minWidth: 0,
+    fontSize: 16, color: colors.text, fontFamily: fonts.regular,
   },
   fieldError: { color: colors.danger, fontSize: 13, marginTop: 4 },
   button: { backgroundColor: colors.primary, borderRadius: 14, height: 52, alignItems: 'center', justifyContent: 'center', marginTop: 4, paddingHorizontal: 16 },

@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/useAuth';
 import { initials } from '../lib/format';
-import { Icon } from './icons';
+import { Icon, Logo } from './icons';
 
 const NAV = {
   Admin: [
@@ -33,7 +33,7 @@ export default function PortalLayout() {
     <div className="shell">
       <aside className="sidebar">
         <div className="brand">
-          <span className="brand-mark" aria-hidden="true">B</span>
+          <Logo />
           <span className="brand-text">
             <span className="brand-name">Banking App</span>
             <span className="brand-sub">{SUBTITLE[user.role]}</span>
